@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Course List</title>
+<style>
+  body { font-family: Arial; }
+  ul { list-style: none; padding: 0; width: 250px; }
+  li { padding: 10px; margin: 5px 0; background: #cde1ff; border: 1px solid #5a8bd8; cursor: move; }
+</style>
+</head>
+<body>
+
+<h3>Subject List (Drag & Drop)</h3>
+
+<ul id="courseList">
+  <li draggable="true">JAVA</li>
+  <li draggable="true">HTML</li>
+  <li draggable="true">MATHS</li>
+  <li draggable="true">SOCIAL</li>
+  <li draggable="true">PHYSICS</li>
+</ul>
+
+<p id="show"></p>
+
+<script>
+let dragItem = null;
+
+document.querySelectorAll("#courseList li").forEach(li => {
+
+  li.addEventListener("dragstart", () => {
+    dragItem = li;
+  });
+
+  li.addEventListener("dragover", (e) => {
+    e.preventDefault();   // needed to allow dropping
+  });
+
+  li.addEventListener("drop", () => {
+    if (dragItem && dragItem !== li) {
+      li.before(dragItem);
+      update();
+    }
+  });
+
+});
+
+function update() {
+  let order = [...document.querySelectorAll("#courseList li")]
+              .map(x => x.textContent);
+  document.getElementById("show").innerHTML = "Order: " + order.join(" → ");
+}
+
+// show initial list
+update();
+</script>
+
+</body>
+</html>
